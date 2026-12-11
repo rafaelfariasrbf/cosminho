@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosminho Material de Construção | Orçamento online</title>
+<style>
+  :root{
+    --preto:#1d1d1b; --cinza:#3a3a38; --cinza-claro:#f2f2f0; --branco:#fff;
+    --amarelo:#ffd500; --amarelo-escuro:#e6bf00; --verde:#25d366; --borda:#e2e2de;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--cinza-claro);color:var(--preto);line-height:1.45}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit}
+
+  /* Cabeçalho */
+  header{background:var(--preto);color:var(--branco);position:sticky;top:0;z-index:10}
+  .topo{display:flex;align-items:center;gap:16px;padding:12px 20px;max-width:1280px;margin:auto}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+  .logo .icone{width:44px;height:44px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center;font-size:24px;color:var(--preto)}
+  .logo small{display:block;font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--amarelo)}
+  .busca{flex:1;display:flex;max-width:520px}
+  .busca input{flex:1;padding:10px 14px;border:none;border-radius:6px 0 0 6px;outline:none;min-width:0}
+  .busca button{padding:0 16px;border:none;background:var(--amarelo);border-radius:0 6px 6px 0;cursor:pointer;font-weight:700}
+  .carrinho-btn{background:var(--amarelo);color:var(--preto);border:none;border-radius:6px;padding:10px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .faixa{background:var(--amarelo);color:var(--preto);text-align:center;font-weight:700;font-size:14px;padding:6px}
+
+  /* Layout */
+  .container{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+  aside{background:var(--branco);border:1px solid var(--borda);border-radius:10px;overflow:hidden;position:sticky;top:90px}
+  aside h3{background:var(--preto);color:var(--amarelo);font-size:14px;padding:12px 14px;text-transform:uppercase;letter-spacing:.5px}
+  aside a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--borda);font-size:14px;cursor:pointer}
+  aside a:hover,aside a.ativo{background:#fff7cc;font-weight:700}
+  aside a span.ic{width:22px;text-align:center}
+
+  main{min-width:0}
+  .hero{background:linear-gradient(135deg,var(--preto) 0%,var(--cinza) 100%);color:var(--branco);border-radius:12px;padding:32px;position:relative;overflow:hidden;margin-bottom:24px}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,#fff 0 58px,#bbb 58px 60px),var(--amarelo);opacity:.25}
+  .hero h1{font-size:clamp(24px,4vw,36px);text-transform:uppercase;line-height:1.1;margin-bottom:8px}
+  .hero h1 span{color:var(--amarelo)}
+  .hero p{max-width:560px;opacity:.9}
+  .hero .btn{margin-top:16px}
+
+  h2.titulo{font-size:20px;text-transform:uppercase;margin:8px 0 14px;border-left:6px solid var(--amarelo);padding-left:10px}
+
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .card{background:var(--branco);border:1px solid var(--borda);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .card .img{height:120px;border-radius:8px;background:var(--cinza-claro);display:grid;place-items:center;font-size:52px}
+  .card h4{font-size:15px;line-height:1.3;min-height:40px}
+  .card .unid{font-size:12px;color:#777}
+  .preco{font-size:22px;font-weight:900}
+  .preco small{font-size:12px;font-weight:500;color:#666}
+  .card .btn{margin-top:auto}
+
+  .btn{display:inline-block;background:var(--amarelo);color:var(--preto);border:none;border-radius:6px;padding:10px 14px;font-weight:800;cursor:pointer;text-align:center}
+  .btn:hover{background:var(--amarelo-escuro)}
+  .btn.sec{background:var(--preto);color:var(--branco)}
+  .btn.sec:hover{background:var(--cinza)}
+  .btn.wpp{background:var(--verde);color:var(--branco)}
+  .btn.wpp:hover{background:#1ebe5a}
+  .btn.perigo{background:transparent;color:#b00020;padding:6px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .vazio{background:var(--branco);border:1px dashed #bbb;border-radius:10px;padding:40px;text-align:center;color:#666}
+
+  /* Carrinho / orçamento */
+  .painel{background:var(--branco);border:1px solid var(--borda);border-radius:10px;padding:20px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--borda);font-size:14px;vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;color:#666}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .qtd{display:inline-flex;align-items:center;border:1px solid var(--borda);border-radius:6px;overflow:hidden}
+  .qtd button{border:none;background:#f5f5f3;width:30px;height:30px;cursor:pointer;font-weight:700}
+  .qtd span{min-width:40px;text-align:center;font-weight:700}
+  .resumo{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .total{font-size:24px;font-weight:900}
+  .total small{display:block;font-size:12px;font-weight:500;color:#666}
+
+  form .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  form label{font-weight:700;font-size:14px}
+  form input{padding:11px 12px;border:1px solid #ccc;border-radius:6px;font-size:15px}
+  form input:focus{outline:2px solid var(--amarelo);border-color:var(--preto)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .aviso{background:#fff7cc;border-left:4px solid var(--amarelo);padding:12px 14px;border-radius:6px;font-size:14px;margin-bottom:16px}
+  .erro{color:#b00020;font-size:13px;display:none}
+  .check{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px;margin-bottom:14px}
+  .rodape{background:var(--preto);color:#ccc;text-align:center;font-size:13px;padding:22px;margin-top:30px}
+  .rodape b{color:var(--amarelo)}
+  .tijolos{height:10px;background:repeating-linear-gradient(90deg,#fff 0 58px,#999 58px 60px);opacity:.15}
+
+  /* Modal de confirmação */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal.aberto{display:flex}
+  .modal .caixa{background:var(--branco);border-radius:12px;padding:24px;max-width:420px;width:100%}
+  .modal h3{margin-bottom:8px}
+
+  /* Responsivo */
+  @media (max-width:860px){
+    .container{grid-template-columns:1fr;padding:14px}
+    aside{position:static}
+    aside .lista{display:flex;overflow-x:auto;white-space:nowrap}
+    aside h3{display:none}
+    aside a{border-top:none;border-right:1px solid var(--borda);flex:0 0 auto}
+    .topo{flex-wrap:wrap;padding:10px 14px}
+    .busca{order:3;max-width:none;width:100%}
+    .logo small{display:none}
+    .grade{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .card .img{height:90px;font-size:40px}
+    .grid2{grid-template-columns:1fr}
+    .hero{padding:22px}
+    th.oculta,td.oculta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topo">
+    <div class="logo" onclick="ir('inicio')">
+      <div class="icone">👷</div>
+      <div>COSMINHO<small>MATERIAL DE CONSTRUÇÃO</small></div>
+    </div>
+    <form class="busca" onsubmit="event.preventDefault();ir('busca/'+encodeURIComponent(this.q.value))">
+      <input name="q" placeholder="Buscar produto (ex: cimento, tomada, tinta)">
+      <button type="submit">Buscar</button>
+    </form>
+    <button class="carrinho-btn" onclick="ir('carrinho')">🛒 Orçamento (<span id="qtd-carrinho">0</span>)</button>
+  </div>
+  <div class="faixa">Qualidade no atendimento e melhor preço você encontra aqui!</div>
+</header>
+
+<div class="container">
+  <aside>
+    <h3>Categorias</h3>
+    <div class="lista" id="menu-categorias"></div>
+  </aside>
+
+  <main id="conteudo"></main>
+</div>
+
+<div class="tijolos"></div>
+<footer class="rodape">
+  <b>Cosminho Material de Construção</b><br>
+  Atendimento de segunda a sábado · Orçamento pelo site, fechamento pelo WhatsApp<br>
+  <small>Demonstração. Os produtos, preços e dados de contato são fictícios.</small>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="caixa">
+    <h3 id="modal-titulo"></h3>
+    <p id="modal-texto" style="margin-bottom:18px;color:#444"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn sec" onclick="fecharModal()">Cancelar</button>
+      <button class="btn" id="modal-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== CONFIGURAÇÃO ====== */
+// Número da loja no formato internacional: 55 + DDD + número (apenas dígitos)
+const WHATSAPP_LOJA = "5521900000000";
+
+/* ====== DADOS (fictícios) ====== */
+const CATEGORIAS = [
+  {id:"climatizacao", nome:"Climatização", icone:"❄️"},
+  {id:"ferragens", nome:"Ferragens", icone:"🔩"},
+  {id:"ferramentas-epi", nome:"Ferramentas e EPI", icone:"🛠️"},
+  {id:"iluminacao", nome:"Iluminação", icone:"💡"},
+  {id:"loucas-sanitarias", nome:"Louças Sanitárias", icone:"🚽"},
+  {id:"materiais-hidraulicos", nome:"Materiais Hidráulicos", icone:"🚰"},
+  {id:"material-construcao", nome:"Material de Construção", icone:"🧱"},
+  {id:"material-eletrico", nome:"Material Elétrico", icone:"🔌"},
+  {id:"moveis", nome:"Móveis", icone:"🪑"},
+  {id:"pisos-revestimentos", nome:"Pisos e Revestimentos", icone:"◻️"},
+  {id:"portas-janelas", nome:"Portas e Janelas", icone:"🚪"},
+  {id:"seguranca", nome:"Segurança", icone:"🔒"},
+  {id:"tintas", nome:"Tintas e Impermeabilizantes", icone:"🎨"},
+  {id:"utilidades", nome:"Utilidades Domésticas", icone:"🧹"}
+];
+
+// unidade: "un", "m²", "m", "saco", "lata", "galão" etc.
+const PRODUTOS = [
+  {id:1, cat:"material-construcao", nome:"Cimento CP II 50kg", preco:38.90, unid:"saco 50kg", icone:"🧱", destaque:true},
+  {id:2, cat:"material-construcao", nome:"Areia média lavada", preco:145.00, unid:"m³", icone:"⛱️"},
+  {id:3, cat:"material-construcao", nome:"Tijolo cerâmico 8 furos", preco:1.20, unid:"un", icone:"🧱"},
+  {id:4, cat:"material-construcao", nome:"Argamassa AC-I 20kg", preco:24.50, unid:"saco 20kg", icone:"🪣"},
+  {id:5, cat:"material-eletrico", nome:"Cabo flexível 2,5mm", preco:3.80, unid:"m", icone:"➰", destaque:true},
+  {id:6, cat:"material-eletrico", nome:"Tomada 2P+T 10A branca", preco:12.90, unid:"un", icone:"🔌"},
+  {id:7, cat:"material-eletrico", nome:"Disjuntor monopolar 20A", preco:16.40, unid:"un", icone:"⚡"},
+  {id:8, cat:"iluminacao", nome:"Lâmpada LED 9W bulbo", preco:9.90, unid:"un", icone:"💡"},
+  {id:9, cat:"iluminacao", nome:"Luminária de sobrepor 18W", preco:59.90, unid:"un", icone:"🔆", destaque:true},
+  {id:10, cat:"tintas", nome:"Tinta acrílica branca fosca 18L", preco:289.90, unid:"lata 18L", icone:"🎨", destaque:true},
+  {id:11, cat:"tintas", nome:"Impermeabilizante acrílico 18L", preco:219.00, unid:"lata 18L", icone:"💧"},
+  {id:12, cat:"tintas", nome:"Rolo de lã 23cm com cabo", preco:18.50, unid:"un", icone:"🖌️"},
+  {id:13, cat:"pisos-revestimentos", nome:"Porcelanato 60x60 cinza", preco:79.90, unid:"m²", icone:"◻️", destaque:true},
+  {id:14, cat:"pisos-revestimentos", nome:"Piso cerâmico 45x45 bege", preco:39.90, unid:"m²", icone:"◻️"},
+  {id:15, cat:"pisos-revestimentos", nome:"Rejunte flexível 1kg", preco:8.90, unid:"un", icone:"⬜"},
+  {id:16, cat:"materiais-hidraulicos", nome:"Tubo PVC soldável 25mm 3m", preco:14.60, unid:"barra 3m", icone:"🚰"},
+  {id:17, cat:"materiais-hidraulicos", nome:"Registro esfera 25mm", preco:22.90, unid:"un", icone:"🔧", destaque:true},
+  {id:18, cat:"materiais-hidraulicos", nome:"Caixa d'água 500L", preco:349.00, unid:"un", icone:"🛢️"},
+  {id:19, cat:"ferragens", nome:"Parafuso sextavado 8x60mm", preco:0.85, unid:"un", icone:"🔩"},
+  {id:20, cat:"ferragens", nome:"Buchas nylon 8mm (pacote 50)", preco:12.00, unid:"pacote", icone:"📌"},
+  {id:21, cat:"ferramentas-epi", nome:"Furadeira de impacto 650W", preco:189.90, unid:"un", icone:"🛠️", destaque:true},
+  {id:22, cat:"ferramentas-epi", nome:"Luva de vaqueta tamanho G", preco:14.90, unid:"par", icone:"🧤"},
+  {id:23, cat:"ferramentas-epi", nome:"Capacete de segurança branco", preco:21.90, unid:"un", icone:"⛑️"},
+  {id:24, cat:"loucas-sanitarias", nome:"Vaso sanitário com caixa acoplada", preco:429.00, unid:"un", icone:"🚽", destaque:true},
+  {id:25, cat:"portas-janelas", nome:"Porta de madeira 80cm", preco:349.90, unid:"un", icone:"🚪"},
+  {id:26, cat:"seguranca", nome:"Cadeado latão 40mm", preco:26.90, unid:"un", icone:"🔒"},
+  {id:27, cat:"climatizacao", nome:"Ventilador de teto 3 pás", preco:199.90, unid:"un", icone:"🌀"},
+  {id:28, cat:"utilidades", nome:"Balde plástico 20L", preco:17.90, unid:"un", icone:"🪣"}
+];
+
+/* ====== ESTADO (apenas na sessão desta demonstração) ====== */
+let carrinho = [];            // [{id, qtd}]
+let cadastro = null;          // {nome, telefone, endereco} salvo para próximos orçamentos
+
+/* ====== UTILITÁRIOS ====== */
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const produto = id => PRODUTOS.find(p => p.id === id);
+const categoria = id => CATEGORIAS.find(c => c.id === id);
+const escapar = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function totalCarrinho(){
+  return carrinho.reduce((s,i) => s + produto(i.id).preco * i.qtd, 0);
+}
+function atualizarContador(){
+  document.getElementById("qtd-carrinho").textContent = carrinho.reduce((s,i)=>s+i.qtd,0);
+}
+
+/* ====== MENU ====== */
+function montarMenu(){
+  const menu = document.getElementById("menu-categorias");
+  menu.innerHTML = CATEGORIAS.map(c =>
+    `<a data-cat="${c.id}" onclick="ir('categoria/${c.id}')"><span class="ic">${c.icone}</span>${escapar(c.nome)}</a>`
+  ).join("");
+}
+function marcarMenu(catId){
+  document.querySelectorAll("#menu-categorias a").forEach(a =>
+    a.classList.toggle("ativo", a.dataset.cat === catId));
+}
+
+/* ====== ROTEADOR (páginas dentro de um único HTML) ====== */
+function ir(rota){ location.hash = rota; }
+function rotear(){
+  const [pagina, ...resto] = (location.hash.replace("#","") || "inicio").split("/");
+  const param = decodeURIComponent(resto.join("/"));
+  const main = document.getElementById("conteudo");
+  marcarMenu(pagina === "categoria" ? param : "");
+  window.scrollTo({top:0, behavior:"instant"});
+
+  if (pagina === "categoria") return main.innerHTML = paginaCategoria(param);
+  if (pagina === "busca")     return main.innerHTML = paginaBusca(param);
+  if (pagina === "carrinho")  return main.innerHTML = paginaCarrinho();
+  if (pagina === "orcamento") return main.innerHTML = paginaOrcamento();
+  main.innerHTML = paginaInicio();
+}
+window.addEventListener("hashchange", rotear);
+
+/* ====== CARDS ====== */
+function card(p){
+  return `
+    <div class="card">
+      <div class="img">${p.icone}</div>
+      <h4>${escapar(p.nome)}</h4>
+      <div class="unid">Vendido por: ${escapar(p.unid)}</div>
+      <div class="preco">${brl(p.preco)} <small>/ ${escapar(p.unid.split(" ")[0])}</small></div>
+      <button class="btn" onclick="addCarrinho(${p.id})">+ Adicionar ao orçamento</button>
+    </div>`;
+}
+function grade(lista){
+  if (!lista.length) return `<div class="vazio">Nenhum produto encontrado.<br><br><button class="btn sec" onclick="ir('inicio')">Voltar ao início</button></div>`;
+  return `<div class="grade">${lista.map(card).join("")}</div>`;
+}
+
+/* ====== PÁGINAS ====== */
+function paginaInicio(){
+  const destaques = PRODUTOS.filter(p => p.destaque);
+  return `
+    <section class="hero">
+      <h1>Qualidade no atendimento<br><span>e melhor preço</span></h1>
+      <p>Monte seu orçamento online, escolha os itens e finalize pelo WhatsApp com a nossa equipe.</p>
+      <button class="btn" onclick="ir('categoria/material-construcao')">Ver catálogo</button>
+    </section>
+    <h2 class="titulo">Destaques</h2>
+    ${grade(destaques)}
+    <h2 class="titulo" style="margin-top:28px">Categorias</h2>
+    <div class="grade">
+      ${CATEGORIAS.map(c => `
+        <div class="card" style="cursor:pointer;text-align:center;align-items:center" onclick="ir('categoria/${c.id}')">
+          <div class="img" style="font-size:44px">${c.icone}</div>
+          <h4>${escapar(c.nome)}</h4>
+          <small style="color:#777">${PRODUTOS.filter(p=>p.cat===c.id).length} produtos</small>
+        </div>`).join("")}
+    </div>`;
+}
+
+function paginaCategoria(id){
+  const c = categoria(id);
+  if (!c) return `<div class="vazio">Categoria não encontrada.</div>`;
+  const lista = PRODUTOS.filter(p => p.cat === id);
+  return `
+    <h2 class="titulo">${c.icone} ${escapar(c.nome)}</h2>
+    ${lista.length ? grade(lista) : `<div class="vazio">Produtos desta categoria em breve.<br><br><button class="btn sec" onclick="ir('inicio')">Voltar ao início</button></div>`}`;
+}
+
+function paginaBusca(termo){
+  const t = termo.toLowerCase().trim();
+  const lista = PRODUTOS.filter(p => p.nome.toLowerCase().includes(t));
+  return `<h2 class="titulo">Resultados para "${escapar(termo)}"</h2>${grade(lista)}`;
+}
+
+function paginaCarrinho(){
+  if (!carrinho.length){
+    return `<h2 class="titulo">Seu orçamento</h2>
+      <div class="vazio">Seu orçamento está vazio.<br><br><button class="btn" onclick="ir('inicio')">Escolher produtos</button></div>`;
+  }
+  const linhas = carrinho.map(i => {
+    const p = produto(i.id);
+    return `
+      <tr>
+        <td><strong>${escapar(p.nome)}</strong><div style="font-size:12px;color:#777">${brl(p.preco)} / ${escapar(p.unid)}</div></td>
+        <td><div class="qtd">
+          <button onclick="alterarQtd(${p.id},-1)" aria-label="Diminuir">−</button>
+          <span>${i.qtd}</span>
+          <button onclick="alterarQtd(${p.id},1)" aria-label="Aumentar">+</button>
+        </div></td>
+        <td class="num oculta">${brl(p.preco * i.qtd)}</td>
+        <td class="num"><button class="btn perigo" onclick="removerItem(${p.id})">remover</button></td>
+      </tr>`;
+  }).join("");
+
+  return `
+    <h2 class="titulo">Seu orçamento</h2>
+    <div class="painel">
+      <table>
+        <thead><tr><th>Produto</th><th>Quantidade</th><th class="num oculta">Subtotal</th><th></th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+      <div class="resumo">
+        <button class="btn sec" onclick="ir('inicio')">Continuar comprando</button>
+        <div class="total"><small>Total estimado</small>${brl(totalCarrinho())}</div>
+      </div>
+      <div class="resumo">
+        <span style="font-size:13px;color:#666">Os valores são estimativas e podem mudar até a confirmação.</span>
+        <button class="btn" onclick="ir('orcamento')">Solicitar orçamento →</button>
+      </div>
+    </div>`;
+}
+
+function paginaOrcamento(){
+  if (!carrinho.length) return paginaCarrinho();
+  const n = cadastro || {};
+  return `
+    <h2 class="titulo">Finalizar orçamento</h2>
+    <div class="grid2" style="align-items:start">
+      <div class="painel">
+        <div class="aviso">
+          ${cadastro
+            ? `Seus dados já estão preenchidos. Você pode alterá-los antes de enviar.`
+            : `Preencha seus dados uma vez e eles serão usados nos próximos orçamentos.`}
+        </div>
+        <form id="form-orcamento" onsubmit="enviarOrcamento(event)">
+          <div class="campo"><label for="f-nome">Nome completo *</label>
+            <input id="f-nome" name="nome" value="${escapar(n.nome||"")}" required autocomplete="name"></div>
+          <div class="campo"><label for="f-tel">WhatsApp / telefone *</label>
+            <input id="f-tel" name="telefone" value="${escapar(n.telefone||"")}" placeholder="(21) 99999-9999" required inputmode="tel" autocomplete="tel"></div>
+          <div class="campo"><label for="f-end">Endereço de entrega (opcional)</label>
+            <input id="f-end" name="endereco" value="${escapar(n.endereco||"")}" autocomplete="street-address"></div>
+          <label class="check"><input type="checkbox" name="salvar" ${cadastro?"checked":"checked"}> Salvar meus dados para os próximos orçamentos</label>
+          <div class="erro" id="erro-form">Preencha nome e telefone para continuar.</div>
+          <button class="btn wpp" type="submit" style="width:100%;padding:14px;font-size:16px">💬 Enviar orçamento pelo WhatsApp</button>
+        </form>
+      </div>
+      <div class="painel">
+        <h3 style="margin-bottom:10px">Resumo</h3>
+        ${carrinho.map(i => {
+          const p = produto(i.id);
+          return `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--borda);font-size:14px">
+            <span>${i.qtd}× ${escapar(p.nome)}</span><strong>${brl(p.preco*i.qtd)}</strong></div>`;
+        }).join("")}
+        <div class="total" style="margin-top:14px"><small>Total estimado</small>${brl(totalCarrinho())}</div>
+        <p style="margin-top:12px;font-size:12px;color:#777">Validade do orçamento: 7 dias. Preços sujeitos a alteração e disponibilidade de estoque.</p>
+        <button class="btn sec" style="margin-top:14px" onclick="ir('carrinho')">← Voltar ao carrinho</button>
+      </div>
+    </div>`;
+}
+
+/* ====== AÇÕES ====== */
+function addCarrinho(id){
+  const item = carrinho.find(i => i.id === id);
+  if (item) item.qtd++; else carrinho.push({id, qtd:1});
+  atualizarContador();
+  mostrarAviso(`${produto(id).nome} adicionado ao orçamento.`);
+}
+function alterarQtd(id, delta){
+  const item = carrinho.find(i => i.id === id);
+  if (!item) return;
+  item.qtd += delta;
+  if (item.qtd <= 0) carrinho = carrinho.filter(i => i.id !== id);
+  atualizarContador();
+  rotear();
+}
+function removerItem(id){
+  carrinho = carrinho.filter(i => i.id !== id);
+  atualizarContador();
+  rotear();
+}
+
+function enviarOrcamento(e){
+  e.preventDefault();
+  const f = e.target;
+  const dados = {
+    nome: f.nome.value.trim(),
+    telefone: f.telefone.value.trim(),
+    endereco: f.endereco.value.trim()
+  };
+  const erro = document.getElementById("erro-form");
+  if (!dados.nome || dados.telefone.replace(/\D/g,"").length < 10){
+    erro.style.display = "block";
+    return;
+  }
+  erro.style.display = "none";
+
+  if (f.salvar.checked) cadastro = dados;
+  else cadastro = null;
+
+  const numero = "ORC-" + String(Date.now()).slice(-6);
+  const linhas = carrinho.map(i => {
+    const p = produto(i.id);
+    return `• ${i.qtd}x ${p.nome} (${p.unid}) - ${brl(p.preco)} = ${brl(p.preco*i.qtd)}`;
+  });
+
+  const texto = [
+    `*Orçamento ${numero} - Cosminho Material de Construção*`,
+    ``,
+    `*Cliente:* ${dados.nome}`,
+    `*Telefone:* ${dados.telefone}`,
+    dados.endereco ? `*Endereço:* ${dados.endereco}` : null,
+    ``,
+    `*Itens:*`,
+    ...linhas,
+    ``,
+    `*Total estimado: ${brl(totalCarrinho())}*`,
+    ``,
+    `Preços sujeitos a alteração. Validade: 7 dias.`
+  ].filter(l => l !== null).join("\n");
+
+  const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`;
+  abrirModal(
+    "Pronto! Vamos ao WhatsApp",
+    "Seu orçamento foi montado. Ao confirmar, abriremos o WhatsApp da loja com os itens já preenchidos.",
+    () => { window.open(url, "_blank"); }
+  );
+}
+
+/* ====== MODAL E AVISO ====== */
+let acaoModal = null;
+function abrirModal(titulo, texto, acao){
+  document.getElementById("modal-titulo").textContent = titulo;
+  document.getElementById("modal-texto").textContent = texto;
+  acaoModal = acao;
+  document.getElementById("modal").classList.add("aberto");
+}
+function fecharModal(){ document.getElementById("modal").classList.remove("aberto"); }
+document.getElementById("modal-ok").onclick = () => { fecharModal(); acaoModal && acaoModal(); };
+
+function mostrarAviso(msg){
+  let t = document.getElementById("toast");
+  if (!t){
+    t = document.createElement("div");
+    t.id = "toast";
+    t.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d1d1b;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .3s";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = "1";
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.style.opacity = "0", 2000);
+}
+
+/* ====== INÍCIO ====== */
+montarMenu();
+atualizarContador();
+rotear();
+</script>
+</body>
+</html>
