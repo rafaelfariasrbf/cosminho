@@ -111,30 +111,98 @@
     .hero{padding:22px}
     th.oculta,td.oculta{display:none}
   }
+  .logo-img{height:60px;width:auto;cursor:pointer;display:block;border-radius:4px}
+  .menu-btn{background:transparent;color:var(--branco);border:1px solid #555;border-radius:6px;padding:9px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .menu-btn:hover{border-color:var(--amarelo);color:var(--amarelo)}
+  .drawer-fundo{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:40}
+  .drawer-fundo.aberto{display:block}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:320px;max-width:88vw;background:var(--branco);transform:translateX(-100%);transition:transform .25s ease;z-index:41;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,.3)}
+  .drawer.aberto{transform:translateX(0)}
+  .drawer-topo{background:var(--preto);color:var(--amarelo);display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800;text-transform:uppercase}
+  .drawer-topo button{background:none;border:none;color:var(--branco);font-size:20px;cursor:pointer}
+  .drawer a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--borda);cursor:pointer;font-size:15px}
+  .drawer a:hover{background:#fff7cc}
+  .container{grid-template-columns:250px 1fr}
+  .container.sem-filtros{grid-template-columns:1fr}
+  aside{background:none;border:none;overflow:visible;position:sticky;top:90px;padding:0}
+  .painel-filtros{background:var(--branco);border:1px solid var(--borda);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+  .painel-filtros h4{font-size:14px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--borda);padding-bottom:6px;margin-bottom:8px}
+  .painel-filtros select,.painel-filtros input[type=number]{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+  .faixa-preco{display:flex;gap:6px;align-items:center;font-size:13px}
+  .faixa-preco input{min-width:0;flex:1}
+  .painel-filtros .dep a{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;cursor:pointer;border:none}
+  .painel-filtros .dep a:hover{color:#8a6d00;font-weight:700}
+  .painel-filtros .dep a.ativo{font-weight:800;color:var(--preto)}
+  .migalhas{font-size:13px;color:#666;margin-bottom:8px}
+  .migalhas a{color:#333;cursor:pointer;text-decoration:underline}
+  .contagem{font-size:13px;color:#666;margin-bottom:12px}
+  .cab{background:var(--preto);color:var(--branco);position:sticky;top:0;z-index:10}
+  .cab-linha1{display:flex;align-items:center;gap:20px;padding:12px 20px;max-width:1280px;margin:auto}
+  .cab-linha1 .busca{flex:1;display:flex;max-width:none;margin:0 auto}
+  .cab-linha1 .busca input{flex:1;padding:12px 16px;border:none;border-radius:6px 0 0 6px;outline:none;min-width:0;font-size:15px;background:#ececec}
+  .cab-linha1 .busca button{padding:0 18px;border:none;background:#ececec;border-radius:0 6px 6px 0;cursor:pointer;font-size:16px}
+  .icones{display:flex;align-items:center;gap:18px}
+  .icone-btn{position:relative;background:none;border:none;color:var(--branco);cursor:pointer;padding:4px}
+  .icone-btn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .icone-btn:hover{color:var(--amarelo)}
+  .badge{position:absolute;top:-4px;right:-8px;background:var(--amarelo);color:var(--preto);font-size:11px;font-weight:800;border-radius:10px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center}
+  .cab-linha2{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 20px;max-width:1280px;margin:auto;border-top:1px solid #333;font-size:14px;overflow-x:auto;white-space:nowrap}
+  .cab-linha2 .esq,.cab-linha2 .dir{display:flex;align-items:center;gap:22px}
+  .cab-linha2 a{cursor:pointer;color:var(--branco)}
+  .cab-linha2 a:hover{color:var(--amarelo)}
+  .cab-linha2 .menu-btn{border:none;padding:0;font-weight:600}
+  .cab-linha2 .menu-btn:hover{color:var(--amarelo);border:none}
+  .cab-linha2 .dir a{color:#ddd}
+  .logo-img{height:56px;width:auto;cursor:pointer;display:block;border-radius:4px}
+  @media (max-width:860px){
+    .cab-linha1{flex-wrap:wrap;gap:12px;padding:10px 14px}
+    .cab-linha1 .logo-img{height:44px}
+    .cab-linha1 .busca{order:3;flex-basis:100%}
+    .cab-linha2{padding:8px 14px}
+    .cab-linha2 .dir{display:none}
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="topo">
-    <div class="logo" onclick="ir('inicio')">
-      <div class="icone">👷</div>
-      <div>COSMINHO<small>MATERIAL DE CONSTRUÇÃO</small></div>
-    </div>
+<header class="cab">
+  <div class="cab-linha1">
+    <img class="logo-img" src="data:image/jpeg;base64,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" alt="Cosminho Material de Construção" onclick="ir('inicio')">
     <form class="busca" onsubmit="event.preventDefault();ir('busca/'+encodeURIComponent(this.q.value))">
-      <input name="q" placeholder="Buscar produto (ex: cimento, tomada, tinta)">
-      <button type="submit">Buscar</button>
+      <input name="q" placeholder="De Produtos a Serviços: Digite o que você precisa">
+      <button type="submit" aria-label="Buscar">🔍</button>
     </form>
-    <button class="carrinho-btn" onclick="ir('carrinho')">🛒 Orçamento (<span id="qtd-carrinho">0</span>)</button>
+    <div class="icones">
+      <button class="icone-btn" title="Favoritos" onclick="mostrarAviso('Lista de favoritos disponível na versão completa.')">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+      </button>
+      <button class="icone-btn" title="Minha conta" onclick="mostrarAviso('Login disponível na versão completa.')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
+      <button class="icone-btn" title="Orçamento" onclick="ir('carrinho')">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg>
+        <span class="badge" id="qtd-carrinho">0</span>
+      </button>
+    </div>
   </div>
-  <div class="faixa">Qualidade no atendimento e melhor preço você encontra aqui!</div>
+  <div class="cab-linha2">
+    <div class="esq">
+      <button class="menu-btn" onclick="abrirMenu()" aria-label="Abrir departamentos">☰ Departamentos</button>
+      <a onclick="ir('ofertas')">Ofertas</a>
+      <a onclick="ir('categoria/pisos-revestimentos')">Pisos e Revestimentos</a>
+      <a onclick="ir('categoria/materiais-hidraulicos')">Materiais Hidráulicos</a>
+      <a onclick="ir('categoria/material-eletrico')">Material Elétrico</a>
+      <a onclick="ir('categoria/tintas')">Tintas</a>
+    </div>
+    <div class="dir">
+      <a onclick="ir('carrinho')">Meu orçamento</a>
+      <a href="https://wa.me/5521900000000" target="_blank" rel="noopener">Fale no WhatsApp</a>
+    </div>
+  </div>
 </header>
 
-<div class="container">
-  <aside>
-    <h3>Categorias</h3>
-    <div class="lista" id="menu-categorias"></div>
-  </aside>
+<div class="container" id="layout">
+  <aside id="filtros"></aside>
 
   <main id="conteudo"></main>
 </div>
@@ -145,6 +213,12 @@
   Atendimento de segunda a sábado · Orçamento pelo site, fechamento pelo WhatsApp<br>
   <small>Demonstração. Os produtos, preços e dados de contato são fictícios.</small>
 </footer>
+
+<div class="drawer-fundo" id="drawer-fundo" onclick="fecharMenu()"></div>
+<nav class="drawer" id="drawer" aria-label="Departamentos">
+  <div class="drawer-topo"><span>Departamentos</span><button onclick="fecharMenu()" aria-label="Fechar">✕</button></div>
+  <div id="drawer-lista"></div>
+</nav>
 
 <div class="modal" id="modal">
   <div class="caixa">
@@ -230,14 +304,77 @@ function atualizarContador(){
 }
 
 /* ====== MENU ====== */
+const FILTRO_INICIAL = {ordem:"relevancia", min:"", max:"", destaque:false};
+let filtro = {...FILTRO_INICIAL};
+
 function montarMenu(){
-  const menu = document.getElementById("menu-categorias");
-  menu.innerHTML = CATEGORIAS.map(c =>
-    `<a data-cat="${c.id}" onclick="ir('categoria/${c.id}')"><span class="ic">${c.icone}</span>${escapar(c.nome)}</a>`
+  document.getElementById("drawer-lista").innerHTML = CATEGORIAS.map(c =>
+    `<a data-cat="${c.id}" onclick="ir('categoria/${c.id}');fecharMenu()"><span style="width:22px;text-align:center">${c.icone}</span>${escapar(c.nome)}</a>`
   ).join("");
 }
+function abrirMenu(){
+  document.getElementById("drawer").classList.add("aberto");
+  document.getElementById("drawer-fundo").classList.add("aberto");
+}
+function fecharMenu(){
+  document.getElementById("drawer").classList.remove("aberto");
+  document.getElementById("drawer-fundo").classList.remove("aberto");
+}
+
+function htmlFiltros(id){
+  return `
+  <div class="painel-filtros">
+    <div>
+      <h4>Ordenar por</h4>
+      <select onchange="filtro.ordem=this.value;atualizarLista('${id}')">
+        <option value="relevancia">Mais relevantes</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+        <option value="nome">Nome (A-Z)</option>
+      </select>
+    </div>
+    <div>
+      <h4>Preço</h4>
+      <div class="faixa-preco">
+        <input type="number" min="0" placeholder="Mín" oninput="filtro.min=this.value;atualizarLista('${id}')">
+        até
+        <input type="number" min="0" placeholder="Máx" oninput="filtro.max=this.value;atualizarLista('${id}')">
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" onchange="filtro.destaque=this.checked;atualizarLista('${id}')"> Somente destaques</label>
+    <div class="dep">
+      <h4>Departamentos</h4>
+      ${CATEGORIAS.map(c => `<a class="${c.id===id?'ativo':''}" onclick="ir('categoria/${c.id}')"><span>${escapar(c.nome)}</span><span>${PRODUTOS.filter(p=>p.cat===c.id).length}</span></a>`).join("")}
+    </div>
+    <button class="btn sec" onclick="filtro={...FILTRO_INICIAL};rotear()">Limpar filtros</button>
+  </div>`;
+}
+
+function paginaCategoriaComFiltros(id){
+  const c = categoria(id);
+  if (!c) return `<div class="vazio">Categoria não encontrada.</div>`;
+  return `
+    <nav class="migalhas"><a onclick="ir('inicio')">Início</a> › ${escapar(c.nome)}</nav>
+    <h2 class="titulo">${c.icone} ${escapar(c.nome)}</h2>
+    <div id="lista-categoria"></div>`;
+}
+
+function atualizarLista(id){
+  let lista = PRODUTOS.filter(p => p.cat === id);
+  if (filtro.destaque) lista = lista.filter(p => p.destaque);
+  if (filtro.min !== "") lista = lista.filter(p => p.preco >= Number(filtro.min));
+  if (filtro.max !== "") lista = lista.filter(p => p.preco <= Number(filtro.max));
+  const ordenadores = {
+    menor: (a,b) => a.preco - b.preco,
+    maior: (a,b) => b.preco - a.preco,
+    nome: (a,b) => a.nome.localeCompare(b.nome, "pt-BR")
+  };
+  if (ordenadores[filtro.ordem]) lista = [...lista].sort(ordenadores[filtro.ordem]);
+  const alvo = document.getElementById("lista-categoria");
+  if (alvo) alvo.innerHTML = `<div class="contagem">${lista.length} produto(s)</div>` + grade(lista);
+}
 function marcarMenu(catId){
-  document.querySelectorAll("#menu-categorias a").forEach(a =>
+  document.querySelectorAll("#drawer-lista a").forEach(a =>
     a.classList.toggle("ativo", a.dataset.cat === catId));
 }
 
@@ -248,9 +385,19 @@ function rotear(){
   const param = decodeURIComponent(resto.join("/"));
   const main = document.getElementById("conteudo");
   marcarMenu(pagina === "categoria" ? param : "");
+  const temFiltros = pagina === "categoria";
+  document.getElementById("layout").classList.toggle("sem-filtros", !temFiltros);
+  if (temFiltros) filtro = {...FILTRO_INICIAL};
+  else document.getElementById("filtros").innerHTML = "";
   window.scrollTo({top:0, behavior:"instant"});
 
-  if (pagina === "categoria") return main.innerHTML = paginaCategoria(param);
+  if (pagina === "categoria") {
+    main.innerHTML = paginaCategoriaComFiltros(param);
+    document.getElementById("filtros").innerHTML = htmlFiltros(param);
+    atualizarLista(param);
+    return;
+  }
+  if (pagina === "ofertas")   return main.innerHTML = `<h2 class="titulo">Ofertas</h2>` + grade(PRODUTOS.filter(p => p.destaque));
   if (pagina === "busca")     return main.innerHTML = paginaBusca(param);
   if (pagina === "carrinho")  return main.innerHTML = paginaCarrinho();
   if (pagina === "orcamento") return main.innerHTML = paginaOrcamento();
